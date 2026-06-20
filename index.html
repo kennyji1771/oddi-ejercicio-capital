@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mapa Mental - Misión Ribas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Roboto,sans-serif;background:#f0f4fa;padding:20px;}
+.app{max-width:1300px;margin:auto;background:white;border-radius:28px;box-shadow:0 10px 25px rgba(0,0,0,0.1);overflow:hidden;}
+.toolbar{background:#1e2f4f;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;}
+.toolbar button{background:#ffcd3c;border:none;padding:6px 14px;border-radius:30px;font-weight:bold;cursor:pointer;}
+.mapa{padding:20px;max-height:600px;overflow-y:auto;background:white;}
+.card{background:white;border-left:5px solid;border-radius:20px;padding:10px 16px;margin-bottom:12px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.1);}
+.card:hover{background:#f5f7fb;transform:translateX(3px);}
+.level-0{border-left-color:#e67e22;background:#fff6ea;}
+.level-1{border-left-color:#3b82f6;}
+.level-2{border-left-color:#10b981;}
+.level-3{border-left-color:#8b5cf6;}
+.title{font-weight:600;display:flex;justify-content:space-between;}
+.children{margin-left:25px;padding-left:15px;border-left:2px dashed #bbb;margin-top:8px;}
+.collapsed{display:none;}
+.icon{font-size:1.1rem;opacity:0.6;margin-left:10px;}
+footer{background:#eef2f8;text-align:center;padding:10px;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="toolbar">
+        <div style="color:white;font-weight:bold;">🧠 Mapa Mental - Misión Ribas</div>
+        <div>
+            <button id="expandirTodo">🔽 Expandir todo</button>
+            <button id="colapsarTodo">🔼 Colapsar todo</button>
+        </div>
+    </div>
+    <div class="mapa" id="mapa"></div>
+    <footer>Haz clic en las tarjetas para expandir/colapsar | Inicia todo colapsado</footer>
+</div>
+<script>
+    const textoOriginal = "# EJERCICIO DE ESTADO MAYOR DEL ÓRGANO DE DIRECCIÓN DE DEFENSA INTEGRAL\n\n## OPERACIÓN DESASTRE 02-2026 – ESTRUCTURA DE MANDO Y COORDINACIÓN TERRITORIAL\n\n### ZODI Capital, La Guaira y Miranda\n#### Distribución y organización del ejercicio – Caracas, 2026\n\n---\n\n## 1. REDI ESPECIAL – OPERACIÓN DESASTRE 02-2026\n\n### 1.1. Articulación con ZODI afectadas\n#### 1.1.1. ZODI CAPITAL – Distrito Capital\n#### 1.1.2. ZODI LA GUAIRA – Estado La Guaira\n#### 1.1.3. ZODI MIRANDA – Estado Miranda\n\n### 1.2. Principio de actuación: Fusión Popular, Militar y Policial\n#### 1.2.1. Requiere un enfoque de conciencia crítica territorial.\n#### 1.2.2. Los ODDI actúan como vínculo transformador: Estado Mayor ↔ Territorio (Transforman Información en Acción).\n\n---\n\n## 2. ESTIMACIÓN DE POBLACIÓN AFECTADA – ZODI CAPITAL, LA GUAIRA Y MIRANDA\n\n### 2.1. Desglose por ZODI\n#### 2.1.1. ZODI Capital\n##### 60.000 habitantes afectados\n##### Perfil: Alta densidad urbana (basado en factor multiplicador 5x sobre zona cero Parroquia Catedral – 12.000 habitantes)\n#### 2.1.2. ZODI La Guaira\n##### 45.000 habitantes afectados\n##### Perfil: Afectación costera y portuaria (incluye Puerto, Aeropuerto y asentamientos costeros)\n#### 2.1.3. ZODI Miranda\n##### 50.000 habitantes afectados\n##### Perfil: Áreas industriales y comunidades aisladas con vías secundarias fracturadas\n#### 2.1.4. Total estimado de población afectada\n##### **155.000 PERSONAS AFECTADAS**\n\n### 2.2. Estimación de víctimas y necesidades humanitarias\n#### 2.2.1. Agua potable\n##### 1.5 MILLONES de litros de agua potable / día\n#### 2.2.2. Alimentación\n##### 62.000 raciones de alimentación / día\n#### 2.2.3. Atención médica\n##### Kits de Trauma e insumos médicos escalados para 23.250 heridos\n\n---\n\n## 3. MATRIZ ESTRUCTURAL POR ZODI\n\n### 3.1. ZODI CAPITAL\n#### 3.1.1. Vías afectadas\n##### 40% Vías Principales\n##### 60% Vías Secundarias (derrumbes en montaña)\n#### 3.1.2. Áreas de enfoque\n##### Centro histórico de Caracas (Parroquia Catedral y sectores aledaños)\n##### Monte Piedad, Pagüita, El Silencio, La Hoyada, Caño Amarillo\n\n### 3.2. ZODI LA GUAIRA\n#### 3.2.1. Vías afectadas\n##### 60% Vías Principales\n##### 70% Vías Secundarias\n#### 3.2.2. Áreas de enfoque\n##### Sistema portuario (Bolipuertos)\n##### Aeropuerto Internacional Simón Bolívar\n##### Túnel Boquerón 1\n##### Vías costeras (Caraballeda, Camurí Grande, etc.)\n\n### 3.3. ZODI MIRANDA\n#### 3.3.1. Vías afectadas\n##### 20% Vías Principales\n##### 50% Vías Secundarias\n##### 5 comunidades aisladas\n#### 3.3.2. Áreas de enfoque\n##### Zonas industriales (municipios de Sucre, Zamora, Lander)\n##### Depósitos de materiales peligrosos\n##### Vías secundarias fracturadas\n\n---\n\n## 4. ARTICULACIÓN LOCAL Y COORDINACIÓN INSTITUCIONAL\n\n### 4.1. Poder Popular Organizado\n#### 4.1.1. Activación inmediata de 258 contactos (Jefes de Calle, Consejos Comunales, UBCH Dtto. Capital y redes análogas en Miranda/La Guaira).\n### 4.2. Instituciones gubernamentales\n#### 4.2.1. Gobierno de Caracas (GDC)\n#### 4.2.2. Alcaldía del Municipio Libertador\n#### 4.2.3. Ministerio de Salud (MPPS)\n#### 4.2.4. Ministerio de Transporte\n#### 4.2.5. Ministerio de Industrias\n#### 4.2.6. Ministerio de Ambiente\n### 4.3. Organismos de seguridad y emergencia\n#### 4.3.1. Policía Nacional Bolivariana (PNB)\n#### 4.3.2. Protección Civil\n#### 4.3.3. Bomberos (industriales, portuarios)\n#### 4.3.4. Armada y Capitanía de Puerto\n### 4.4. Empresas y sector privado\n#### 4.4.1. Bolipuertos\n#### 4.4.2. Aeropuerto Internacional Simón Bolívar\n#### 4.4.3. Empresas industriales (privadas)\n\n---\n\n## 5. CONSIDERACIONES PROPIAS DEL TERRENO\n\n### 5.1. Densidad poblacional\n#### 5.1.1. Alta concentración humana dificulta la movilidad y evacuación.\n### 5.2. Colapso de infraestructura\n#### 5.2.1. Vías de acceso terrestres bloqueadas o destruidas.\n### 5.3. Vulnerabilidad crítica\n#### 5.3.1. Falla sistémica en servicios básicos (agua, electricidad, telecomunicaciones).\n### 5.4. Riesgos activos\n#### 5.4.1. Alta probabilidad de réplicas sísmicas y deslizamientos de tierra.\n### 5.5. Articulación local\n#### 5.5.1. Obligatoria coordinación con instituciones civiles y autoridades locales.\n\n---\n\n## 6. FLUJO DE LA MANIOBRA GENERAL\n\n### 6.1. Fase 1: RECONOCIMIENTO\n#### 6.1.1. Despliegue inmediato de equipos al terreno.\n#### 6.1.2. Actualización de cartografía y evaluación preliminar de daños.\n\n### 6.2. Fase 2: CONSOLIDACIÓN\n#### 6.2.1. Integración de datos en la Sala Situacional.\n#### 6.2.2. Filtrado, verificación y cruce de información interinstitucional.\n\n### 6.3. Fase 3: ENTREGA\n#### 6.3.1. Transmisión de productos de inteligencia (calcos, mapas, matrices) al Estado Mayor en fases cronológicas.\n\n---\n\n## 7. MATRIZ DE DESPLIEGUE OPERACIONAL POR COMITÉS\n\n### 7.1. C1 – Comité Patriótico (Moral / Información)\n#### 7.1.1. Etapa 0: Despliegue de comunicaciones.\n#### 7.1.2. Etapa 1: Monitoreo de opinión pública.\n#### 7.1.3. Etapa 2: Contrarrestar rumores.\n\n### 7.2. C2 – Comité Económico (SALTE / Logística)\n#### 7.2.1. Etapa 0: Identificar depósitos.\n#### 7.2.2. Etapa 1: Georreferenciar combustible.\n#### 7.2.3. Etapa 2: Administrar mano de obra.\n\n### 7.3. C3 – Comité Social (Ayuda Humanitaria)\n#### 7.3.1. Etapa 0: Brigadas sociales.\n#### 7.3.2. Etapa 1: Censo de afectados.\n#### 7.3.3. Etapa 2: Canalización de ayuda.\n\n### 7.4. C4 – Comité de Orden Interno (Seguridad / Rutas)\n#### 7.4.1. Etapa 0: Puntos de control.\n#### 7.4.2. Etapa 1: Asegurar rutas.\n#### 7.4.3. Etapa 2: Proteger instalaciones.\n\n### 7.5. C5 – Comité de Movilización (Transporte / Riesgo)\n#### 7.5.1. Etapa 0: Identificar maquinaria.\n#### 7.5.2. Etapa 1: Evaluar riesgos.\n#### 7.5.3. Etapa 2: Articular transporte.\n\n---\n\n## 8. TABLEROS TÁCTICOS POR COMITÉ\n\n### 8.1. TABLERO TÁCTICO: C1 – COMITÉ PATRIÓTICO BOLIVARIANO\n\n#### 8.1.1. MISIÓN Y MANIOBRA\n##### Coordinar difusión de información oficial, contrainformación, educación patriótica y moral.\n##### Desplegar equipos en zonas afectadas para monitorear opinión pública, contrarrestar rumores y enlazar con capellanes.\n\n#### 8.1.2. CONSIDERACIONES\n##### Alta vulnerabilidad a la desinformación.\n##### Riesgo de quiebre moral en la población civil.\n##### Estricta necesidad de coordinación con medios de comunicación.\n\n#### 8.1.3. ENLACES CRÍTICOS\n##### Coordinar con C3 (difusión de mensajes sociales).\n##### Coordinar con C2 (informar sobre recursos disponibles).\n##### Coordinar con C4 (seguridad de la información y voceros).\n\n---\n\n### 8.2. TABLERO TÁCTICO: C2 – COMITÉ ECONÓMICO Y PRODUCTIVO\n\n#### 8.2.1. MISIÓN Y MANIOBRA\n##### Levantamiento de inventario de recursos (SALTE), administración de mano de obra civil y finanzas.\n##### Identificar y georreferenciar depósitos de alimentos, medicinas, maquinaria y combustibles.\n\n#### 8.2.2. CONSIDERACIONES\n##### Colapso total o parcial de cadenas de suministro.\n##### Escasez de mano de obra especializada local.\n##### Alto riesgo de saqueos y formación de mercados negros.\n\n#### 8.2.3. ENLACES CRÍTICOS\n##### Coordinar con C5 (ejecución de requisiciones).\n##### Coordinar con C3 (distribución a zonas vulnerables).\n##### Coordinar con C4 (custodia militar de depósitos estratégicos).\n\n---\n\n### 8.3. TABLERO TÁCTICO: C3 – COMITÉ SOCIAL POPULAR\n\n#### 8.3.1. MISIÓN Y MANIOBRA\n##### Coordinar la atención humanitaria a la población damnificada, la protección de los derechos humanos y la integración social en las zonas afectadas, garantizando el acceso a albergues, alimentos, salud y asistencia social para los grupos más vulnerables.\n##### Gestionar el registro, identificación y disposición de los fallecidos, así como la notificación a sus familiares y el manejo de efectos personales, en coordinación con las autoridades forenses y sanitarias.\n\n#### 8.3.2. CONSIDERACIONES\n##### Refugios civiles espontáneos colapsados.\n##### Alto riesgo de brotes epidémicos por condiciones sanitarias.\n##### Presencia de grupos de riesgo aislados (ancianos, niños).\n\n#### 8.3.3. ETAPAS (H+)\n##### Fase 0: Brigadas sociales y censo inicial.\n##### Fase 1: Habilitación de albergues y distribución de ayuda.\n##### Fase 2: Canalización continua de asistencia.\n\n#### 8.3.4. ENLACES CRÍTICOS\n##### Coordinar con C1 (manejo de expectativas y moral).\n##### Coordinar con C2 (obtención de suministros vitales).\n##### Coordinar con C4 (seguridad en puntos de distribución de ayuda).\n\n---\n\n### 8.4. TABLERO TÁCTICO: C4 – COMITÉ DE ORDEN INTERNO\n\n#### 8.4.1. MISIÓN Y MANIOBRA\n##### Garantizar el control de tránsito, custodia de instalaciones vitales y seguridad ciudadana.\n##### Establecer puntos de control estáticos y móviles, asegurar rutas logísticas y proteger depósitos estratégicos.\n\n#### 8.4.2. CONSIDERACIONES\n##### Alta probabilidad de alteración del orden público (pánico civil).\n##### Vías principales y secundarias bloqueadas o congestionadas por evacuaciones espontáneas.\n\n#### 8.4.3. ETAPAS (H+)\n##### Fase 0: Establecimiento de puestos de control.\n##### Fase 1: Aseguramiento de rutas y protección de instalaciones.\n##### Fase 2: Monitoreo continuo y respuesta a incidentes.\n\n#### 8.4.4. ENLACES CRÍTICOS\n##### Coordinar con C2 (custodia de SALTE).\n##### Coordinar con C3 (protección de refugios).\n##### Coordinar con C5 (escolta de maquinaria y transportes).\n\n---\n\n### 8.5. TABLERO TÁCTICO: C5 – COMITÉ DE MOVILIZACIÓN Y REQUISICIÓN\n\n#### 8.5.1. MISIÓN Y MANIOBRA\n##### Coordinar la requisición legal de vehículos, maquinaria pesada e infraestructura privada; gestionar mitigación de riesgos.\n##### Identificar maquinaria disponible, evaluar zonas de riesgo estructural y organizar transporte masivo.\n\n#### 8.5.2. CONSIDERACIONES\n##### Escasez aguda de combustible operativo.\n##### Terreno inestable que impide el paso de maquinaria estándar.\n##### Resistencia civil a la requisición de bienes privados.\n\n#### 8.5.3. ETAPAS (H+)\n##### Fase 0: Identificación de parque automotor y maquinaria local.\n##### Fase 1: Ejecución de requisiciones y evaluación de riesgos estructurales.\n##### Fase 2: Soporte continuo de transporte.\n\n#### 8.5.4. ENLACES CRÍTICOS\n##### Coordinar con C2 (datos de georreferenciación).\n##### Coordinar con C4 (apoyo de fuerza pública para requisiciones).\n##### Coordinar con C1 (explicación a la población civil).\n\n---\n\n## 9. CIERRE Y LEMA INSTITUCIONAL\n\n### 9.1. Reflexión final\n#### \"La soberanía se organiza. La conciencia se forma. La determinación se cultiva.\"\n\n### 9.2. Curso de Estado Mayor ODDI\n#### Material elaborado para el Curso de Estado Mayor ODDI – Operación Desastre 02-2026\n\n---\n\n**Fin del documento estructurado**";
+    function parsear(texto){
+        const lineas=texto.split(/\r?\n/);
+        const nodos=[]; let pila=[]; let id=1;
+        for(let linea of lineas){
+            linea=linea.trim(); if(!linea)continue;
+            let nivel=-1, etiqueta=linea;
+            if(linea.startsWith("# ")){nivel=0; etiqueta=linea.slice(2).trim();}
+            else if(linea.startsWith("## ")){nivel=1; etiqueta=linea.slice(3).trim();}
+            else if(linea.startsWith("### ")){nivel=2; etiqueta=linea.slice(4).trim();}
+            else if(linea.startsWith("#### ")){nivel=3; etiqueta=linea.slice(5).trim();}
+            else if(linea.startsWith("##### ")){nivel=4; etiqueta=linea.slice(6).trim();}
+            else if(linea.startsWith("- ")||linea.startsWith("* ")){nivel=pila.length?pila[pila.length-1].nivel+1:1; etiqueta=linea.slice(2).trim();}
+            else{nivel=pila.length?pila[pila.length-1].nivel+1:1; etiqueta=linea;}
+            while(pila.length&&pila[pila.length-1].nivel>=nivel) pila.pop();
+            const padreId=pila.length?pila[pila.length-1].id:null;
+            const nuevoId=id++;
+            nodos.push({id:nuevoId, etiqueta, nivel, padreId});
+            pila.push({id:nuevoId, nivel});
+        }
+        const hijosMap=new Map(); nodos.forEach(n=>hijosMap.set(n.id,[]));
+        nodos.forEach(n=>{if(n.padreId) hijosMap.get(n.padreId).push(n.id);});
+        const raices=nodos.filter(n=>n.padreId===null);
+        return {nodos, hijosMap, raices};
+    }
+    function renderizar(raices, nodosMap, hijosMap){
+        const contenedor=document.getElementById('mapa');
+        if(!raices.length){contenedor.innerHTML='<div style="padding:20px;">No se encontró jerarquía</div>'; return;}
+        const build=(idNodo)=>{
+            const nodo=nodosMap.get(idNodo); if(!nodo) return null;
+            const hijos=hijosMap.get(idNodo)||[];
+            const card=document.createElement('div');
+            card.className='card level-'+Math.min(nodo.nivel,7);
+            const tituloDiv=document.createElement('div');
+            tituloDiv.className='title';
+            const span=document.createElement('span');
+            span.textContent=nodo.etiqueta;
+            tituloDiv.appendChild(span);
+            let icono=null;
+            if(hijos.length){
+                icono=document.createElement('span');
+                icono.className='icon';
+                icono.textContent='▶';
+                tituloDiv.appendChild(icono);
+            }
+            card.appendChild(tituloDiv);
+            let childDiv=null;
+            if(hijos.length){
+                childDiv=document.createElement('div');
+                childDiv.className='children collapsed';
+                for(let h of hijos){
+                    const sub=build(h);
+                    if(sub) childDiv.appendChild(sub);
+                }
+                card.appendChild(childDiv);
+                card.addEventListener('click',(e)=>{
+                    e.stopPropagation();
+                    if(childDiv.classList.contains('collapsed')){
+                        childDiv.classList.remove('collapsed');
+                        if(icono) icono.textContent='▼';
+                    }else{
+                        childDiv.classList.add('collapsed');
+                        if(icono) icono.textContent='▶';
+                    }
+                });
+            }
+            return card;
+        };
+        const rootDiv=document.createElement('div');
+        for(let r of raices){
+            const rc=build(r.id);
+            if(rc) rootDiv.appendChild(rc);
+        }
+        contenedor.innerHTML=''; contenedor.appendChild(rootDiv);
+    }
+    const {nodos, hijosMap, raices}=parsear(textoOriginal);
+    const nodosMap=new Map(); nodos.forEach(n=>nodosMap.set(n.id,n));
+    renderizar(raices, nodosMap, hijosMap);
+    document.getElementById('expandirTodo').addEventListener('click',()=>{
+        document.querySelectorAll('.children').forEach(c=>c.classList.remove('collapsed'));
+        document.querySelectorAll('.icon').forEach(i=>i.textContent='▼');
+    });
+    document.getElementById('colapsarTodo').addEventListener('click',()=>{
+        document.querySelectorAll('.children').forEach(c=>c.classList.add('collapsed'));
+        document.querySelectorAll('.icon').forEach(i=>i.textContent='▶');
+    });
+</script>
+</body>
+</html>
